@@ -21,6 +21,12 @@ The following instructions are for developers. If you just want to run the app, 
 
 fSpy is written in [Typescript](https://www.typescriptlang.org) using [Electron](https://electronjs.org), [React](https://reactjs.org) and [Redux](https://redux.js.org). [Visual Studio Code](https://code.visualstudio.com) is recommended for a pleasant editing experience.
 
+Build environment notes:
+
+- Node.js 16 remains the baseline dev version (see `.nvmrc`).
+- Node.js 24 is also supported through script-level OpenSSL compatibility flags in `package.json`.
+- Use Yarn Classic (`1.22.x`).
+
 To install necessary dependencies, run
 
 ```

@@ -14,10 +14,13 @@
   },
   "description": "An open source, cross platform app for still image camera matching",
   "license": "GPL-3.0",
+  "engines": {
+    "node": ">=16 <25"
+  },
   "devDependencies": {
     "@types/electron-window-state": "^2.0.33",
-    "@types/minimist": "^1.2.0",
     "@types/jest": "^23.0.0",
+    "@types/minimist": "^1.2.0",
     "@types/react": "^16.3.16",
     "@types/react-dom": "^16.0.5",
     "@types/react-measure": "^2.0.2",
@@ -28,6 +31,7 @@
     "babel-preset-es2015-node": "^6.1.1",
     "babel-preset-react": "^6.24.1",
     "babel-preset-stage-2": "^6.24.1",
+    "cross-env": "7.0.3",
     "css-loader": "^0.28.11",
     "electron": "^8.2.1",
     "electron-builder": "^22.4.0",
@@ -49,16 +53,16 @@
   },
   "scripts": {
     "prebuild-dev": "trash build",
-    "build-dev": "webpack --config webpack.config.js --mode development",
+    "build-dev": "cross-env NODE_OPTIONS=--openssl-legacy-provider webpack --config webpack.config.js --mode development",
     "prebuild-dist": "trash build",
-    "build-dist": "webpack --config webpack.config.js --mode production",
+    "build-dist": "cross-env NODE_OPTIONS=--openssl-legacy-provider webpack --config webpack.config.js --mode production",
     "predist": "yarn run build-dist",
     "predist-preview": "yarn run build-dist",
     "dist-preview": "electron-builder --dir",
     "prebuild-test": "trash __tests__",
-    "build-test": "webpack --config webpack.tests.config.js --mode development",
+    "build-test": "cross-env NODE_OPTIONS=--openssl-legacy-provider webpack --config webpack.tests.config.js --mode development",
     "pretest": "yarn run build-test",
-    "dev-server": "webpack-dev-server --config webpack.config.js --content-base build/  --mode development",
+    "dev-server": "cross-env NODE_OPTIONS=--openssl-legacy-provider webpack-dev-server --config webpack.config.js --content-base build/  --mode development",
     "electron-dev": "DEV=true electron ./build/main.js",
     "dist": "electron-builder -mwl",
     "test": "jest",
@@ -66,9 +70,9 @@
     "publish-release": "electron-builder -mwl --publish always"
   },
   "dependencies": {
-    "minimist": "^1.2.0",
     "electron-window-state": "^4.1.1",
     "konva": "^2.1.3",
+    "minimist": "^1.2.0",
     "react": "^16.4.0",
     "react-dom": "^16.4.0",
     "react-konva": "^1.7.4",
@@ -169,5 +173,6 @@
     "classNameTemplate": "{classname}-{title}",
     "titleTemplate": "{classname}-{title}",
     "usePathForSuiteName": "true"
-  }
+  },
+  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
 }

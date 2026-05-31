@@ -1,6 +1,6 @@
 /// <reference types="jest" />
 describe('Main', () => {
-  test('PlaceHolderPassingTest', () => {
+  test('basic arithmetic sanity check', () => {
     expect(1 + 2).toBe(3)
   })
 })
